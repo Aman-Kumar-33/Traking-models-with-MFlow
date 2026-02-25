@@ -1,0 +1,23 @@
+artifact_path: file:///D:/LPU/pep/Assignments/new/mlruns/0/models/m-327899b606e94c2697f57afc5ba0574e/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.11.9
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.8.0
+    skops_trusted_types: null
+mlflow_version: 3.10.0
+model_id: m-327899b606e94c2697f57afc5ba0574e
+model_size_bytes: 3222729
+model_uuid: m-327899b606e94c2697f57afc5ba0574e
+prompts: null
+run_id: dcc1d115c7e4418d8af91076ed5257ab
+utc_time_created: '2026-02-25 06:47:20.669660'
