@@ -1,74 +1,68 @@
-# MLflow-Basic-Demo
+# MLflow Multi-Model Tracking Demonstration
 
+This project provides a practical example of building an end-to-end experiment tracking workflow using MLflow. It trains and evaluates five different machine learning regression models on the UCI Wine Quality dataset while logging their hyperparameters, evaluation metrics, and trained model artifacts for comparison.
 
+The objective of this implementation is to demonstrate how multiple models can be trained within a single script and tracked in a structured and reproducible way using MLflow, without relying on heavy environment managers such as Conda. The entire setup runs inside a standard Python virtual environment.
 
-## For Dagshub:
+The training pipeline includes the following models: ElasticNet, Random Forest Regressor, Decision Tree Regressor, Gradient Boosting Regressor, and Support Vector Regressor (SVR). Each model is executed as a separate MLflow run, allowing independent tracking of parameters and performance metrics.
 
-MLFLOW_TRACKING_URI=https://dagshub.com/entbappy/MLflow-Basic-Demo.mlflow \
-MLFLOW_TRACKING_USERNAME=entbappy \
-MLFLOW_TRACKING_PASSWORD=6824692c47a369aa6f9eac5b10041d5c8edbcef0 \
-python script.py
+For every model, MLflow logs hyperparameters such as alpha, l1_ratio, n_estimators, max_depth, and kernel depending on the algorithm being trained. It also records evaluation metrics including RMSE (Root Mean Squared Error), MAE (Mean Absolute Error), and R2 Score. In addition, the trained model itself is stored as an artifact so that it can be downloaded or reused later.
 
+To run this project locally, ensure that Python 3.8 or higher is installed on your system. Git is optional but recommended if you plan to clone the repository.
 
+To begin setup, clone the repository and navigate into the project directory using the following commands:
 
-```bash
+git clone https://github.com/entbappy/MLflow-Basic-Demo.git
+cd MLflow-Basic-Demo
 
-export MLFLOW_TRACKING_URI=https://dagshub.com/entbappy/MLflow-Basic-Demo.mlflow
+Next, create a virtual environment.
 
-export MLFLOW_TRACKING_USERNAME=entbappy 
+On Windows:
 
-export MLFLOW_TRACKING_PASSWORD=6824692c47a369aa6f9eac5b10041d5c8edbcef0
+python -m venv mlflow_env
 
+On macOS or Linux:
 
-```
+python3 -m venv mlflow_env
 
+After creating the environment, activate it.
 
-# MLflow on AWS
+On Windows:
 
-## MLflow on AWS Setup:
+mlflow_env\Scripts\activate
 
-1. Login to AWS console.
-2. Create IAM user with AdministratorAccess
-3. Export the credentials in your AWS CLI by running "aws configure"
-4. Create a s3 bucket
-5. Create EC2 machine (Ubuntu) & add Security groups 5000 port
+On macOS or Linux:
 
-Run the following command on EC2 machine
-```bash
-sudo apt update
+source mlflow_env/bin/activate
 
-sudo apt install python3-pip
+Once the virtual environment is active, install the required dependencies:
 
-sudo apt install pipenv
+pip install pandas numpy scikit-learn mlflow
 
-sudo apt install virtualenv
+After installation is complete, run the experiment script:
 
-mkdir mlflow
+python example.py
 
-cd mlflow
+This command will sequentially train all five models, evaluate their performance, log parameters and metrics to MLflow, and store the trained models inside the local tracking directory.
 
-pipenv install mlflow
+To visualize and compare the experiment runs, start the MLflow UI server:
 
-pipenv install awscli
+mlflow ui
 
-pipenv install boto3
+Then open your web browser and navigate to:
 
-pipenv shell
+http://127.0.0.1:5000
 
+The dashboard allows you to compare model runs, inspect parameters, review metrics, and download model artifacts.
 
-## Then set aws credentials
-aws configure
+If you encounter a blank or dark screen when opening the MLflow UI, this is commonly caused by locked database files or browser caching issues. To resolve this, stop the MLflow server using Ctrl + C, delete the mlruns folder and the mlflow.db file from your project directory, then rerun:
 
+python example.py
 
-#Finally 
-mlflow server -h 0.0.0.0 --default-artifact-root s3://mlflow-tracking-buc25 --allowed-hosts *
+After that, start the UI again with:
 
-#open Public IPv4 DNS to the port 5000
+mlflow ui
 
+If the page still appears blank, try accessing http://localhost:5000 instead of 127.0.0.1, or perform a hard browser refresh using Ctrl + F5 on Windows or Cmd + Shift + R on macOS.
 
-#set uri in your local terminal and in your code 
-export MLFLOW_TRACKING_URI=http://ec2-54-147-36-34.compute-1.amazonaws.com:5000/
-```
-
-
-
+This project serves as a foundational template for experiment tracking, reproducible machine learning workflows, and structured model comparison using MLflow.
